@@ -18,6 +18,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from validation import evaluate
+import extended
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / "data/german_credit.csv"
@@ -94,6 +95,11 @@ def main():
     output = ROOT / "results"
     output.mkdir(exist_ok=True)
     (output / "metrics.json").write_text(json.dumps(results, indent=2, allow_nan=False) + "\n")
+    groups = data.loc[test.index, ["age", "personal_status_sex", "foreign_worker"]]
+    extra = extended.run(test, y_test.to_numpy(), groups,
+                         {"logistic": logistic_score, "tensorflow": neural_score}, SEED,
+                         benchmark, transform.get_feature_names_out())
+    (output / "extended_metrics.json").write_text(json.dumps(extra, indent=2, allow_nan=False) + "\n")
     print(json.dumps({
         "holdout": results["holdout"],
         "auc_comparison": results["paired_auc_difference"],

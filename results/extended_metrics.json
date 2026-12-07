@@ -1,0 +1,258 @@
+{
+  "note": "Subgroup columns are not model inputs. Small groups give wide uncertainty; this is a monitoring check, not a fairness certification.",
+  "noise_robustness_auc": {
+    "noise_0.05_sd": {
+      "logistic": {
+        "mean_auc": 0.7931582010582011,
+        "p2.5": 0.7915833333333334,
+        "p97.5": 0.7947632275132276
+      },
+      "tensorflow": {
+        "mean_auc": 0.7918626984126983,
+        "p2.5": 0.7902103174603176,
+        "p97.5": 0.7934404761904762
+      }
+    },
+    "noise_0.10_sd": {
+      "logistic": {
+        "mean_auc": 0.7932833333333333,
+        "p2.5": 0.7904748677248677,
+        "p97.5": 0.7962433862433863
+      },
+      "tensorflow": {
+        "mean_auc": 0.7918687830687832,
+        "p2.5": 0.7891402116402116,
+        "p97.5": 0.7948161375661376
+      }
+    },
+    "noise_0.20_sd": {
+      "logistic": {
+        "mean_auc": 0.7923137566137567,
+        "p2.5": 0.7874404761904762,
+        "p97.5": 0.7979907407407408
+      },
+      "tensorflow": {
+        "mean_auc": 0.7908373015873016,
+        "p2.5": 0.7856547619047619,
+        "p97.5": 0.7959259259259259
+      }
+    }
+  },
+  "input_scenarios": {
+    "duration_plus_6_months": {
+      "logistic": {
+        "mean_score_shift": 0.024253577025082323,
+        "p95_absolute_shift": 0.03753070148717003
+      },
+      "tensorflow": {
+        "mean_score_shift": 0.032562050968408585,
+        "p95_absolute_shift": 0.06544189155101776
+      }
+    },
+    "amount_minus_20_percent": {
+      "logistic": {
+        "mean_score_shift": -0.01127313076610944,
+        "p95_absolute_shift": 0.04361899753344116
+      },
+      "tensorflow": {
+        "mean_score_shift": -0.0020532452035695314,
+        "p95_absolute_shift": 0.018626892939209938
+      }
+    },
+    "duration_plus_6_and_amount_plus_20": {
+      "logistic": {
+        "mean_score_shift": 0.035754335408639266,
+        "p95_absolute_shift": 0.0758628165103244
+      },
+      "tensorflow": {
+        "mean_score_shift": 0.03464151918888092,
+        "p95_absolute_shift": 0.06960875540971756
+      }
+    }
+  },
+  "subgroups": {
+    "age_band": {
+      "age<=30": {
+        "n": 131,
+        "observed_bad_rate": 0.3816793893129771,
+        "logistic_mean_score": 0.3515457934256159,
+        "logistic_auc": 0.7296296296296297,
+        "tensorflow_mean_score": 0.34124067425727844,
+        "tensorflow_auc": 0.7313580246913581,
+        "note": ""
+      },
+      "age>30": {
+        "n": 169,
+        "observed_bad_rate": 0.23668639053254437,
+        "logistic_mean_score": 0.27758285384066844,
+        "logistic_auc": 0.8352713178294573,
+        "tensorflow_mean_score": 0.27392956614494324,
+        "tensorflow_auc": 0.8451550387596899,
+        "note": ""
+      }
+    },
+    "foreign_worker": {
+      "no": {
+        "n": 9,
+        "observed_bad_rate": 0.2222222222222222,
+        "logistic_mean_score": 0.32156965566543544,
+        "logistic_auc": null,
+        "tensorflow_mean_score": 0.30393585562705994,
+        "tensorflow_auc": null,
+        "note": "AUC withheld: fewer than 10 cases in a class"
+      },
+      "yes": {
+        "n": 291,
+        "observed_bad_rate": 0.3024054982817869,
+        "logistic_mean_score": 0.3095184685114768,
+        "logistic_auc": 0.789128974473802,
+        "tensorflow_mean_score": 0.3033031225204468,
+        "tensorflow_auc": 0.7877295118674429,
+        "note": ""
+      }
+    },
+    "personal_status_sex": {
+      "female : divorced/separated/married": {
+        "n": 101,
+        "observed_bad_rate": 0.3465346534653465,
+        "logistic_mean_score": 0.31246762869621436,
+        "logistic_auc": 0.8199134199134199,
+        "tensorflow_mean_score": 0.3035176992416382,
+        "tensorflow_auc": 0.7935064935064935,
+        "note": ""
+      },
+      "male : divorced/separated": {
+        "n": 12,
+        "observed_bad_rate": 0.5,
+        "logistic_mean_score": 0.42419322718329616,
+        "logistic_auc": null,
+        "tensorflow_mean_score": 0.4191259443759918,
+        "tensorflow_auc": null,
+        "note": "AUC withheld: fewer than 10 cases in a class"
+      },
+      "male : married/widowed": {
+        "n": 25,
+        "observed_bad_rate": 0.24,
+        "logistic_mean_score": 0.2748829675262095,
+        "logistic_auc": null,
+        "tensorflow_mean_score": 0.28462889790534973,
+        "tensorflow_auc": null,
+        "note": "AUC withheld: fewer than 10 cases in a class"
+      },
+      "male : single": {
+        "n": 162,
+        "observed_bad_rate": 0.2654320987654321,
+        "logistic_mean_score": 0.30519986311824826,
+        "logistic_auc": 0.7809263240179793,
+        "tensorflow_mean_score": 0.2975068688392639,
+        "tensorflow_auc": 0.7936290795387922,
+        "note": ""
+      }
+    }
+  },
+  "partial_dependence_mean_score": {
+    "duration": {
+      "grid": [
+        6.0,
+        12.0,
+        18.0,
+        21.0,
+        24.0,
+        30.0,
+        48.0
+      ],
+      "logistic": [
+        0.24766112629294298,
+        0.2702543080287946,
+        0.29385915405472807,
+        0.3060143297633143,
+        0.31838875393058397,
+        0.3437428465983455,
+        0.42358410007545483
+      ],
+      "tensorflow": [
+        0.22838491201400757,
+        0.251651406288147,
+        0.2787850499153137,
+        0.2940071225166321,
+        0.3104820251464844,
+        0.34660786390304565,
+        0.4780017137527466
+      ]
+    },
+    "amount": {
+      "grid": [
+        753.55,
+        1257.75,
+        1530.8642857142856,
+        2017.0142857142855,
+        2747.1642857142856,
+        3600.642857142857,
+        5168.392857142857,
+        10635.600000000002
+      ],
+      "logistic": [
+        0.266183845055841,
+        0.2737788004040456,
+        0.2779385152778226,
+        0.2854206223509927,
+        0.2968398140390913,
+        0.3104528347494179,
+        0.33614867022218803,
+        0.43114870048376946
+      ],
+      "tensorflow": [
+        0.29830673336982727,
+        0.29828038811683655,
+        0.2984621822834015,
+        0.29906728863716125,
+        0.30054301023483276,
+        0.30301499366760254,
+        0.3095962703227997,
+        0.34993889927864075
+      ]
+    }
+  },
+  "logistic_top_coefficients": [
+    {
+      "feature": "categorical__purpose_retraining",
+      "coefficient": 0.9120533170638304
+    },
+    {
+      "feature": "categorical__status_no checking account",
+      "coefficient": -0.9078331904261784
+    },
+    {
+      "feature": "categorical__employment_duration_4 <= ... < 7 years",
+      "coefficient": -0.7921331874538196
+    },
+    {
+      "feature": "categorical__credit_history_critical account/other credits existing",
+      "coefficient": -0.7505608242435806
+    },
+    {
+      "feature": "categorical__purpose_furniture/equipment",
+      "coefficient": -0.6557519692291408
+    },
+    {
+      "feature": "categorical__savings_unknown/no savings account",
+      "coefficient": -0.6526313300091986
+    },
+    {
+      "feature": "categorical__other_installment_plans_bank",
+      "coefficient": 0.648202203770908
+    },
+    {
+      "feature": "categorical__other_debtors_guarantor",
+      "coefficient": -0.6441953297276581
+    },
+    {
+      "feature": "categorical__savings_... < 100 DM",
+      "coefficient": 0.6240484254779776
+    },
+    {
+      "feature": "categorical__employment_duration_unemployed",
+      "coefficient": 0.6177317294939851
+    }
+  ]
+}

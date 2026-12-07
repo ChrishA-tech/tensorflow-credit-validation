@@ -12,7 +12,7 @@ Does a small neural network improve on logistic regression for ranking bad-credi
 
 The paired AUC difference (TensorFlow minus logistic) was **−0.0016**, with a 95% stratified bootstrap interval of **[−0.0253, +0.0221]** over 2,000 resamples. The holdout leaves both an improvement and a deterioration plausible. Keep logistic regression as the research benchmark.
 
-The [validation report](VALIDATION_REPORT.md) covers the study design, feature dependence, input sensitivity, limitations and PRA SS1/23 mapping. [Machine-readable results](results/metrics.json) include calibration bins and the dataset checksum.
+The [validation report](VALIDATION_REPORT.md) covers the study design, feature dependence, input sensitivity, limitations and PRA SS1/23 mapping. [Machine-readable results](results/metrics.json) include calibration bins and the dataset checksum. The [validation plan and findings log](VALIDATION_PLAN.md) adds noise robustness, scenario shifts, subgroup checks and partial dependence ([results](results/extended_metrics.json)); it logs an open finding that both models rank worse for applicants aged 30 or under.
 
 ## Reproduce on CPU
 
