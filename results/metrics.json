@@ -1,0 +1,121 @@
+{
+  "holdout": {
+    "logistic": {
+      "roc_auc": 0.792910052910053,
+      "average_precision": 0.6371250751868289,
+      "brier": 0.1607740409654854,
+      "calibration": [
+        {
+          "count": 127,
+          "mean_score": 0.09710356382359304,
+          "observed_bad_rate": 0.11023622047244094
+        },
+        {
+          "count": 77,
+          "mean_score": 0.29169075289729907,
+          "observed_bad_rate": 0.2597402597402597
+        },
+        {
+          "count": 50,
+          "mean_score": 0.49483822722803,
+          "observed_bad_rate": 0.48
+        },
+        {
+          "count": 34,
+          "mean_score": 0.6797314836532595,
+          "observed_bad_rate": 0.6176470588235294
+        },
+        {
+          "count": 12,
+          "mean_score": 0.8599065711273323,
+          "observed_bad_rate": 0.9166666666666666
+        }
+      ]
+    },
+    "tensorflow": {
+      "roc_auc": 0.7913227513227513,
+      "average_precision": 0.6193112493355901,
+      "brier": 0.1625002771615982,
+      "calibration": [
+        {
+          "count": 118,
+          "mean_score": 0.10313860327005386,
+          "observed_bad_rate": 0.09322033898305085
+        },
+        {
+          "count": 88,
+          "mean_score": 0.28600919246673584,
+          "observed_bad_rate": 0.29545454545454547
+        },
+        {
+          "count": 55,
+          "mean_score": 0.4908578395843506,
+          "observed_bad_rate": 0.4727272727272727
+        },
+        {
+          "count": 34,
+          "mean_score": 0.6626386642456055,
+          "observed_bad_rate": 0.6470588235294118
+        },
+        {
+          "count": 5,
+          "mean_score": 0.8261152505874634,
+          "observed_bad_rate": 1.0
+        }
+      ]
+    }
+  },
+  "paired_auc_difference": {
+    "estimate": -0.0015873015873016927,
+    "ci95": [
+      -0.025298941798941977,
+      0.022116402116402093
+    ],
+    "replicates": 2000
+  },
+  "amount_plus_20_percent": {
+    "logistic": {
+      "mean_score_shift": 0.011317418295152395,
+      "p95_absolute_shift": 0.03879993302256749
+    },
+    "tensorflow": {
+      "mean_score_shift": 0.0025352344382554293,
+      "p95_absolute_shift": 0.018901797011494637
+    }
+  },
+  "tensorflow_permutation_auc_drop": {
+    "status": 0.08235978835978836,
+    "duration": 0.04931216931216932,
+    "purpose": 0.021190476190476183,
+    "credit_history": 0.01928571428571426,
+    "savings": 0.017052910052910063,
+    "employment_duration": 0.007693121693121685,
+    "other_debtors": 0.0069153439153438745,
+    "installment_rate": 0.0055925925925925934,
+    "housing": 0.004042328042328047,
+    "amount": 0.0029999999999999693,
+    "telephone": 0.002407407407407425,
+    "number_credits": 0.002259259259259272,
+    "property": 0.002042328042328001,
+    "present_residence": -0.0008095238095238378,
+    "people_liable": -0.001026455026455042,
+    "job": -0.001740740740740787,
+    "other_installment_plans": -0.007089947089947124
+  },
+  "recommendation": "Retain logistic regression as the research benchmark.",
+  "run": {
+    "data_sha256": "ac003d1158e44018e3a1416381cebde213f96df542b2191910baec3b2afa7616",
+    "tensorflow": "2.20.0",
+    "seed": 42,
+    "split": {
+      "train": 560,
+      "tune": 140,
+      "holdout": 300
+    },
+    "best_epoch": 8,
+    "tuning_auc": {
+      "logistic": 0.7733236151603499,
+      "tensorflow": 0.8044217687074829
+    }
+  }
+}
